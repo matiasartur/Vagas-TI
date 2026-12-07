@@ -636,6 +636,13 @@ h3 {
 
 .segment-text {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.segment-chevron {
+  display: inline-flex;
 }
 
 .location-filters {

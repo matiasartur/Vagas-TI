@@ -16,6 +16,14 @@ function IconBase({ children, size = 18 }) {
   );
 }
 
+export function ChevronDownIcon(props) {
+  return (
+    <IconBase {...props}>
+      <path d="m6 9 6 6 6-6" />
+    </IconBase>
+  );
+}
+
 export function SunIcon(props) {
   return (
     <IconBase {...props}>
