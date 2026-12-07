@@ -1,12 +1,9 @@
 import { motion } from "motion/react";
 
+import { formatDate } from "../lib/text.js";
 import { ArrowUpRightIcon, BuildingIcon, CheckIcon, MapPinIcon, SheetIcon } from "./Icons.jsx";
 
 const MAX_STAGGERED_CARDS = 12;
-
-function formatDate(isoDate) {
-  return isoDate ? new Date(isoDate).toLocaleDateString("pt-BR") : "";
-}
 
 function SpreadsheetToggle({ isIncluded, onToggle }) {
   const label = isIncluded ? "Remover da planilha" : "Adicionar à planilha";

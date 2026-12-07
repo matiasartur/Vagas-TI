@@ -1,29 +1,12 @@
 import { AnimatePresence, motion } from "motion/react";
 
+import { SPREADSHEET_COLUMNS } from "../lib/spreadsheetColumns.js";
+
 const PREVIEW_ROW_COUNT = 3;
 
-function formatDate(isoDate) {
-  return isoDate ? new Date(isoDate).toLocaleDateString("pt-BR") : "";
-}
-
-const VALUE_READERS = {
-  source: (job) => job.source,
-  level: (job) => job.level,
-  title: (job) => job.title,
-  company: (job) => job.company,
-  city: (job) => job.city,
-  state: (job) => job.state,
-  country: (job) => job.country,
-  workplace: (job) => job.workplace,
-  keywords: (job) => job.matched_keywords.join(", "),
-  published_at: (job) => formatDate(job.published_at),
-  deadline: (job) => formatDate(job.application_deadline),
-  url: () => "Abrir vaga",
-};
-
 function readCellValue(job, columnKey) {
-  const readValue = VALUE_READERS[columnKey];
-  return readValue ? readValue(job) : "";
+  const column = SPREADSHEET_COLUMNS.find((spreadsheetColumn) => spreadsheetColumn.key === columnKey);
+  return column ? column.read(job) : "";
 }
 
 function SpreadsheetPreview({ jobs, columns }) {

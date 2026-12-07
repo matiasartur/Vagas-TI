@@ -1,6 +1,9 @@
 import { motion } from "motion/react";
 
+import { IS_STATIC_SITE } from "../config.js";
+
 const SOURCES = ["Gupy", "Programathor", "GitHub"];
+const UPDATE_NOTE = IS_STATIC_SITE ? " As vagas são atualizadas automaticamente todos os dias." : "";
 
 function Hero() {
   return (
@@ -15,7 +18,7 @@ function Hero() {
       </h1>
       <p>
         Vagas de estágio e júnior coletadas de {SOURCES.join(", ")}, filtradas pelas suas palavras-chave e
-        prontas para exportar.
+        prontas para exportar.{UPDATE_NOTE}
       </p>
     </motion.section>
   );

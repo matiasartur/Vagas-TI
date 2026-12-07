@@ -37,6 +37,7 @@ function App() {
   const [status, setStatus] = useState("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const [searchSeconds, setSearchSeconds] = useState(null);
+  const [updatedAt, setUpdatedAt] = useState(null);
 
   async function handleSearch() {
     const startedAt = performance.now();
@@ -49,6 +50,7 @@ function App() {
       setFilters(DEFAULT_FILTERS);
       setExcludedIds(new Set());
       setSearchSeconds((performance.now() - startedAt) / 1000);
+      setUpdatedAt(result.gerado_em || null);
       setStatus("done");
     } catch (error) {
       setErrorMessage(error.message);
@@ -95,7 +97,7 @@ function App() {
 
           {status === "done" && (
             <motion.div key="results" className="results" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-              <StatsBar jobs={visibleJobs} searchSeconds={searchSeconds} />
+              <StatsBar jobs={visibleJobs} searchSeconds={searchSeconds} updatedAt={updatedAt} />
 
               <div className="results-layout">
                 <div className="results-main">

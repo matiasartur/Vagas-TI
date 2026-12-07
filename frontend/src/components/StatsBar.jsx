@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 
 import { countByValue } from "../lib/jobFilters.js";
+import { formatDateTime } from "../lib/text.js";
 import AnimatedNumber from "./AnimatedNumber.jsx";
 
 function buildStats(jobs) {
@@ -15,7 +16,21 @@ function buildStats(jobs) {
   ];
 }
 
-function StatsBar({ jobs, searchSeconds }) {
+function describeSearch(searchSeconds, updatedAt) {
+  if (updatedAt) {
+    return `Vagas atualizadas em ${formatDateTime(updatedAt)}`;
+  }
+
+  if (searchSeconds !== null) {
+    return `Busca concluída em ${searchSeconds.toFixed(1)}s`;
+  }
+
+  return "";
+}
+
+function StatsBar({ jobs, searchSeconds, updatedAt }) {
+  const searchDescription = describeSearch(searchSeconds, updatedAt);
+
   return (
     <div className="stats-bar">
       {buildStats(jobs).map((stat, index) => (
@@ -33,7 +48,7 @@ function StatsBar({ jobs, searchSeconds }) {
         </motion.div>
       ))}
 
-      {searchSeconds !== null && <p className="search-time">Busca concluída em {searchSeconds.toFixed(1)}s</p>}
+      {searchDescription && <p className="search-time">{searchDescription}</p>}
     </div>
   );
 }
