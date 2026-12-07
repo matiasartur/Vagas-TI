@@ -6,3 +6,4 @@ backend/planilhas/
 
 node_modules/
 frontend/dist/
+frontend/public/vagas.json
