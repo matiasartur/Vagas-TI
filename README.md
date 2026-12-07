@@ -1,6 +1,18 @@
-# Scraper de Vagas de Estágio e Júnior em TI
+# Vagas TI: Scraper de Vagas de Estágio e Júnior
 
 Aplicação que coleta vagas de estágio e júnior em tecnologia de várias fontes, filtra pelas palavras-chave escolhidas (ex.: `python`, `front-end`, `remoto`) e salva o resultado numa planilha Excel.
+
+**Site no ar:** https://matiasartur.github.io/Vagas-TI/
+
+## Como o site publicado funciona
+
+O GitHub Pages só hospeda arquivos estáticos, então o site publicado funciona assim:
+
+1. Todo dia às 6h (horário de Brasília), e a cada push na `main`, um fluxo do GitHub Actions ([pages.yml](.github/workflows/pages.yml)) roda os testes e o scraper em Python.
+2. O scraper salva as vagas do dia num arquivo `vagas.json`.
+3. O site é gerado em "modo estático": lê esse arquivo, aplica o filtro de palavras-chave no navegador (mesma lógica do Python) e gera a planilha `.xlsx` no próprio navegador com [ExcelJS](https://github.com/exceljs/exceljs).
+
+Rodando localmente com o backend, a busca é feita na hora, direto nos sites.
 
 ## Fontes de vagas
 
@@ -61,10 +73,26 @@ backend/
     job_search.py   junta coleta, filtro e planilha
     main.py         API (FastAPI)
     cli.py          uso pelo terminal
+    export_jobs.py  gera o vagas.json do site estático
   tests/
 frontend/
   src/
-    components/
+    components/     componentes da interface
+    lib/            filtros, colunas e planilha no navegador
+    services/       acesso aos dados (servidor ou site estático)
+.github/workflows/
+  pages.yml         coleta diária e publicação no GitHub Pages
+```
+
+### Gerar a versão estática localmente
+
+```bash
+cd backend
+python -m app.export_jobs ../frontend/public/vagas.json
+
+cd ../frontend
+npm run build:pages
+npx vite preview --mode pages
 ```
 
 ## Como rodar
