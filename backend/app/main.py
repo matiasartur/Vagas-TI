@@ -1,5 +1,4 @@
 import re
-from dataclasses import asdict
 from pathlib import Path
 
 from fastapi import FastAPI
@@ -8,7 +7,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from app.job_search import search_internships
-from app.models import Job
+from app.models import Job, serialize_job
 from app.spreadsheet import COLUMNS, build_spreadsheet_bytes
 from app.text import remove_accents
 
@@ -48,13 +47,6 @@ class SpreadsheetRequest(BaseModel):
     colunas: list[str] = []
     incluir_resumo: bool = True
     nome_arquivo: str = DEFAULT_FILE_NAME
-
-
-def serialize_job(job: Job) -> dict:
-    job_data = asdict(job)
-    job_data["location"] = job.location
-    del job_data["description"]
-    return job_data
 
 
 def build_safe_file_name(requested_name: str) -> str:

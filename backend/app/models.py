@@ -1,4 +1,4 @@
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
 
 from app.locations import Location
 
@@ -32,3 +32,10 @@ class Job:
 
 def location_fields(location: Location) -> dict[str, str]:
     return {"city": location.city, "state": location.state, "country": location.country}
+
+
+def serialize_job(job: Job) -> dict:
+    job_data = asdict(job)
+    job_data["location"] = job.location
+    del job_data["description"]
+    return job_data
