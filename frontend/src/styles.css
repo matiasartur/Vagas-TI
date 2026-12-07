@@ -1024,9 +1024,13 @@ h3 {
   color: var(--color-muted);
 }
 
+.results-layout > * {
+  min-width: 0;
+}
+
 @media (max-width: 1000px) {
   .results-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .spreadsheet-panel {
