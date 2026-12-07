@@ -2,8 +2,8 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ChevronDownIcon } from "./Icons.jsx";
 
-const QUICK_TRANSITION = { duration: 0.16, ease: "easeOut" };
-const HIGHLIGHT_TRANSITION = { type: "spring", stiffness: 500, damping: 38 };
+const QUICK_TRANSITION = { duration: 0.28, ease: "easeOut" };
+const HIGHLIGHT_TRANSITION = { type: "spring", stiffness: 380, damping: 34 };
 
 function FilterButtons({ name, label, options, selected, onSelect }) {
   const [isOpen, setIsOpen] = useState(false);
