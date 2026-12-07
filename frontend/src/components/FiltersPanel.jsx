@@ -1,5 +1,5 @@
 import { ALL_OPTIONS, DEFAULT_FILTERS } from "../lib/jobFilters.js";
-import FilterButtons from "./FilterButtons.jsx";
+import FilterDropdown from "./FilterDropdown.jsx";
 import LocationFilters from "./LocationFilters.jsx";
 
 const LEVEL_OPTIONS = [ALL_OPTIONS, "Estágio", "Júnior"];
@@ -21,22 +21,19 @@ function FiltersPanel({ jobs, filters, onFiltersChange }) {
       </div>
 
       <div className="filter-groups">
-        <FilterButtons
-          name="level"
+        <FilterDropdown
           label="Nível"
           options={LEVEL_OPTIONS}
           selected={filters.level}
           onSelect={(value) => updateFilter("level", value)}
         />
-        <FilterButtons
-          name="workplace"
+        <FilterDropdown
           label="Modelo"
           options={WORKPLACE_OPTIONS}
           selected={filters.workplace}
           onSelect={(value) => updateFilter("workplace", value)}
         />
-        <FilterButtons
-          name="source"
+        <FilterDropdown
           label="Fonte"
           options={SOURCE_OPTIONS}
           selected={filters.source}
